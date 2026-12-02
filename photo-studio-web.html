@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photography Service Management System</title>
+<style>
+:root{--bg:#f3f1fb;--card:#fff;--tx:#1c1b2b;--mu:#6d6a85;--ac:#6d4aff;--on:#fff;--bd:#e2ddf5;--er:#d8344a;--hi:#ece7ff;--g1:#6d4aff;--g2:#ff5fa2;--g3:#ffb347;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14121f;--card:#1e1b2e;--tx:#ececf4;--mu:#a09cba;--ac:#a58bff;--on:#14102a;--bd:#352f52;--er:#ff8a98;--hi:#2a2447;--g1:#8a6bff;--g2:#ff7ab6;--g3:#ffc266}}
+:root[data-theme="dark"]{--bg:#14121f;--card:#1e1b2e;--tx:#ececf4;--mu:#a09cba;--ac:#a58bff;--on:#14102a;--bd:#352f52;--er:#ff8a98;--hi:#2a2447;--g1:#8a6bff;--g2:#ff7ab6;--g3:#ffc266}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:linear-gradient(120deg,var(--g1),var(--g2) 70%,var(--g3));color:#fff;box-shadow:0 4px 20px rgba(109,74,255,.3)}header{gap:8px;flex-wrap:wrap}header span{font-size:13px;opacity:.9}header button.sec{color:#fff;border-color:rgba(255,255,255,.6)}header button.sec:hover{background:rgba(255,255,255,.2)}
+h1{font-size:17px;margin:0}nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav button{white-space:nowrap}main{padding:0 16px 24px;max-width:1000px;margin:auto}
+button{font:inherit;border:0;border-radius:8px;padding:8px 14px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;cursor:pointer;transition:transform .15s,box-shadow .15s}button:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(109,74,255,.35)}button:active{transform:scale(.97)}
+button.sec{background:transparent;color:var(--tx);border:1px solid var(--bd)}button.dng{background:var(--er);color:var(--card)}
+nav button.sec:hover{background:var(--hi)}nav button.sec.on{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-color:transparent}
+input,select{font:inherit;width:100%;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+input,select{transition:box-shadow .2s,border-color .2s}input:focus,select:focus{outline:none;border-color:var(--g1);box-shadow:0 0 0 3px color-mix(in srgb,var(--g1) 25%,transparent)}label{display:block;font-size:12px;color:var(--mu);margin-bottom:3px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-top:14px;box-shadow:0 4px 18px rgba(109,74,255,.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat b{display:block;font-size:26px;background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}.grid>.stat{border-top:4px solid var(--g1);transition:transform .2s,box-shadow .2s}.grid>.stat:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(109,74,255,.2)}.grid>.stat:nth-child(2){border-top-color:var(--g2)}.grid>.stat:nth-child(3){border-top-color:var(--g3)}.grid>.stat:nth-child(4){border-top-color:#2bc4a0}.grid>.stat:nth-child(5){border-top-color:#4aa3ff}.stat span{color:var(--mu);font-size:12px}
+.bar{display:flex;gap:8px;margin-top:14px}.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.wrap{overflow-x:auto;margin-top:12px;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{font-size:12px;color:var(--mu)}tr.on{background:var(--hi)}tbody tr{cursor:pointer;transition:background .15s}tbody tr:hover{background:var(--hi)}.pill{padding:2px 10px;border-radius:99px;font-size:12px;color:#fff}.Pending{background:#f5a623}.Confirmed{background:#1fae8c}.Completed{background:#3b8ee8}.Cancelled{background:#e5484d}
+#msg{color:var(--er);min-height:20px;margin-top:8px}.ok{color:var(--ac)!important}
+textarea{width:100%;height:160px;font:12px monospace;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px}
+.login{max-width:320px;margin:12vh auto;border-top:4px solid var(--g2)}.login h1{background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:24px}@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}main>*,.login{animation:up .45s ease both}main>:nth-child(2){animation-delay:.07s}main>:nth-child(3){animation-delay:.14s}main>:nth-child(4){animation-delay:.21s}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ST=["Pending","Confirmed","Completed","Cancelled"];
+const T={clients:{n:"Clients",k:"client",f:[["name","Name"],["phone","Phone"],["email","Email"],["address","Address"]]},
+packages:{n:"Packages",k:"pkg",f:[["name","Name"],["description","Description"],["price","Price","number"],["duration","Duration (hrs)","number"]]},
+photographers:{n:"Photographers",k:"ph",f:[["name","Name"],["phone","Phone"],["specialty","Specialty"]]}};
+const day=(d=0)=>{const x=new Date(Date.now()-new Date().getTimezoneOffset()*6e4+d*864e5);return x.toISOString().slice(0,10)};
+function seed(){return{seq:20,users:[{id:10,username:"admin",password:"admin123",role:"admin"}],clients:[],
+packages:[{id:3,name:"Portrait Session",description:"20 edited photos",price:120,duration:1},{id:4,name:"Wedding Day",description:"Full day + album",price:1500,duration:8},{id:5,name:"Event Coverage",description:"Corporate or birthday",price:400,duration:3}],
+photographers:[],
+bookings:[]}}
+let db;try{db=JSON.parse(localStorage.getItem("psms2"))}catch(e){}if(!db||!db.clients)db=seed();if(!db.users)db.users=seed().users;
+const save=()=>{try{localStorage.setItem("psms2",JSON.stringify(db))}catch(e){}};
+let view="dash",sel=null,q="",flt="All",user=false,reg=false,lr="client",msg="",okmsg=false,csv=null;
+const nm=(t,id)=>(db[t].find(x=>x.id==id)||{}).name||"?",get=(t,id)=>db[t].find(x=>x.id==id);
+const money=n=>Number(n).toFixed(2),mins=t=>+t.slice(0,2)*60+ +t.slice(3,5);
+const nav=v=>{view=v;sel=null;q="";flt="All";msg="";csv=null;draw()};
+const say=(m,ok)=>{msg=m;okmsg=!!ok};
+function draw(){
+ if(!user){$("#app").innerHTML=loginHTML();return}
+ const R=user.role,tabs=R==="admin"?[["dash","Dashboard"],["bookings","Bookings"],...Object.entries(T).map(([k,v])=>[k,v.n])]:R==="client"?[["dash","Home"],["book","Book a session"],["mine","My bookings"]]:[["dash","Home"],["sched","My schedule"]];
+ $("#app").innerHTML=`<header><h1>Photography Service Management</h1><span>${esc(user.username)} · ${user.role}</span><button class="sec" onclick="user=false;msg='';draw()">Log out</button></header><nav>${tabs.map(([k,n])=>`<button class="sec ${k===view?"on":""}" onclick="nav('${k}')">${n}</button>`).join("")}</nav><main>${page()}</main>`;
+ if($("#q")){$("#q").value=q;const f=$("#flt");if(f)f.value=flt;fill()}
+ const m=$("#msg");if(m){m.textContent=msg;m.className=okmsg?"ok":""}
+}
+const DEMO={client:["",""],photographer:["",""],admin:["",""]};
+function loginHTML(){const d=DEMO[lr];const top=reg?`<p style="color:var(--mu)">Create a client account</p><label>Full name</label><input name="name"><label style="margin-top:10px">Email</label><input name="email" type="email">`:`<label>Sign in as</label><select name="role" onchange="lr=this.value;msg='';draw()">${[["client","Client (book a session)"],["photographer","Photographer"],["admin","Admin"]].map(([k,n])=>`<option value="${k}" ${k===lr?"selected":""}>${n}</option>`).join("")}</select>`;
+ return`<form class="login card" onsubmit="return ${reg?"register":"login"}(event)"><h1>Photography Studio</h1>${top}<label style="margin-top:10px">Username</label><input name="u" ${reg?"":`value="${d[0]}"`}><label style="margin-top:10px">Password</label><input name="p" type="password" ${reg?"":`value="${d[1]}"`}><div id="msg">${esc(msg)}</div><div class="btns"><button>${reg?"Create account":"Login"}</button><button type="button" class="sec" onclick="reg=!reg;msg='';draw()">${reg?"Back to login":"New client? Register"}</button></div></form>`}
+function login(e){e.preventDefault();const f=new FormData(e.target),u=db.users.find(x=>x.username===f.get("u").trim().toLowerCase()&&x.password===f.get("p")&&x.role===f.get("role"));if(u){user=u;view="dash";msg="";lr=u.role}else say("Wrong username, password or role.");draw();return false}
+function register(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),un=f.u.trim().toLowerCase(),fail=m=>(say(m),draw(),false);if(!f.name.trim())return fail("Name is required.");if(un.length<3)return fail("Username needs at least 3 characters.");if(f.p.length<4)return fail("Password needs at least 4 characters.");if(db.users.some(u=>u.username===un))return fail("That username is taken.");const c={id:db.seq++,name:f.name.trim(),phone:"",email:f.email.trim(),address:""};db.clients.push(c);const u={id:db.seq++,username:un,password:f.p,role:"client",ref:c.id};db.users.push(u);save();user=u;view="dash";reg=false;msg="";draw();return false}
+function conflict(b,ign){const s=mins(b.time),en=s+get("packages",b.pkg).duration*60;return db.bookings.some(o=>{if(o.id===ign||o.ph!==b.ph||o.date!==b.date||o.status==="Cancelled")return false;const s2=mins(o.time),e2=s2+get("packages",o.pkg).duration*60;return s<e2&&s2<en})}
+function page(){const R=user.role;if(R==="admin")return view==="dash"?dash():view==="bookings"?bk():crud(view);if(R==="client")return view==="book"?cBook():view==="mine"?cMine():hello();return view==="sched"?pSched():hello()}
+function hello(){const R=user.role,me=get(R==="client"?"clients":"photographers",user.ref)||{name:user.username},mine=db.bookings.filter(b=>R==="client"?b.client===user.ref:b.ph===user.ref),up=mine.filter(b=>b.date>=day()&&(b.status==="Pending"||b.status==="Confirmed")),st=(n,l)=>`<div class="card stat" style="margin:0"><b>${n}</b><span>${l}</span></div>`;
+ return`<div class="card"><h2 style="margin:0">Welcome, ${esc(me.name)} 👋</h2><p style="color:var(--mu);margin-bottom:0">${R==="client"?"Book a photography session and track your bookings here.":"Review session requests and manage your schedule here."}</p></div><div class="grid" style="margin-top:14px">${st(mine.length,"Total bookings")}${st(up.length,"Upcoming")}${R==="photographer"?st(mine.filter(b=>b.status==="Pending").length,"Awaiting your reply"):""}</div>${R==="client"?`<h3>Our packages</h3><div class="grid">${db.packages.map(p=>`<div class="card" style="margin:0"><b>${esc(p.name)}</b><div style="color:var(--mu)">${esc(p.description)}</div><div style="margin-top:6px">${money(p.price)} · ${p.duration} hr</div></div>`).join("")}</div>`:""}`}
+function cBook(){const opt=t=>db[t].map(x=>`<option value="${x.id}">${esc(x.name)}${t==="packages"?" – "+money(x.price):""}</option>`).join("");
+ return`<form class="card" onsubmit="return saveCB(event)"><h3 style="margin-top:0">Request a session</h3><div class="grid"><div><label>Package</label><select name="pkg">${opt("packages")}</select></div><div><label>Photographer</label><select name="ph">${opt("photographers")}</select></div><div><label>Date</label><input type="date" name="date" min="${day()}" value="${day(1)}"></div><div><label>Start time</label><input type="time" name="time" value="10:00"></div><div><label>Location</label><input name="loc" placeholder="Venue or address"></div></div><div id="msg"></div><div class="btns"><button>Send request</button></div></form>`}
+function saveCB(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),fail=m=>(say(m),draw(),false);if(!f.date||!f.time)return fail("Please choose a date and time.");if(!db.photographers.length||!db.packages.length)return fail("The studio has not added photographers or packages yet.");if(f.date<day())return fail("The date can’t be in the past.");const b={client:user.ref,pkg:+f.pkg,ph:+f.ph,date:f.date,time:f.time,loc:f.loc.trim(),status:"Pending",paid:0};if(conflict(b))return fail("That photographer is busy then. Try another time or photographer.");db.bookings.push({id:db.seq++,...b});save();say("Request sent! The photographer will confirm it.",1);view="mine";draw();return false}
+function setSt(id,s){get("bookings",id).status=s;save();say("Booking marked "+s.toLowerCase()+".",1);draw()}
+function cMine(){const rows=db.bookings.filter(b=>b.client===user.ref).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+ return`<div id="msg" style="margin-top:14px"></div><div class="wrap"><table><thead><tr><th>Date</th><th>Time</th><th>Package</th><th>Photographer</th><th>Status</th><th>Price</th><th></th></tr></thead><tbody>${rows.map(b=>`<tr style="cursor:default"><td>${b.date}</td><td>${b.time}</td><td>${esc(nm("packages",b.pkg))}</td><td>${esc(nm("photographers",b.ph))}</td><td><span class="pill ${b.status}">${b.status}</span></td><td>${money(get("packages",b.pkg).price)}</td><td>${b.status==="Pending"||b.status==="Confirmed"?`<button class="sec" onclick="setSt(${b.id},'Cancelled')">Cancel</button>`:""}</td></tr>`).join("")||'<tr><td colspan="7">No bookings yet. Use “Book a session”.</td></tr>'}</tbody></table></div>`}
+function pSched(){const rows=db.bookings.filter(b=>b.ph===user.ref).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),act=b=>b.status==="Pending"?`<button onclick="setSt(${b.id},'Confirmed')">Accept</button> <button class="dng" onclick="setSt(${b.id},'Cancelled')">Decline</button>`:b.status==="Confirmed"?`<button onclick="setSt(${b.id},'Completed')">Mark done</button>`:"";
+ return`<div id="msg" style="margin-top:14px"></div><div class="wrap"><table><thead><tr><th>Date</th><th>Time</th><th>Client</th><th>Phone</th><th>Package</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead><tbody>${rows.map(b=>{const c=get("clients",b.client)||{};return`<tr style="cursor:default"><td>${b.date}</td><td>${b.time}</td><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${esc(nm("packages",b.pkg))}</td><td>${esc(b.loc)}</td><td><span class="pill ${b.status}">${b.status}</span></td><td>${act(b)}</td></tr>`}).join("")||'<tr><td colspan="8">No sessions assigned to you yet.</td></tr>'}</tbody></table></div>`}
+function dash(){
+ const live=db.bookings.filter(b=>b.status!=="Cancelled"),rev=live.reduce((s,b)=>s+b.paid,0),
+ owed=db.bookings.filter(b=>b.status!=="Cancelled").reduce((s,b)=>s+(get("packages",b.pkg).price-b.paid),0),
+ up=db.bookings.filter(b=>b.date>=day()&&(b.status==="Pending"||b.status==="Confirmed")).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ const S=[["Clients",db.clients.length],["Bookings",db.bookings.length],["Upcoming",up.length],["Collected",money(rev)],["Outstanding",money(owed)]];
+ return`<div class="grid" style="margin-top:14px">${S.map(([l,v])=>`<div class="card stat" style="margin:0"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+ <h3>Upcoming shoots</h3><div class="wrap"><table><thead><tr><th>Date</th><th>Time</th><th>Client</th><th>Package</th><th>Photographer</th></tr></thead><tbody>${up.slice(0,8).map(b=>`<tr><td>${b.date}</td><td>${b.time}</td><td>${esc(nm("clients",b.client))}</td><td>${esc(nm("packages",b.pkg))}</td><td>${esc(nm("photographers",b.ph))}</td></tr>`).join("")||'<tr><td colspan="5">No upcoming shoots.</td></tr>'}</tbody></table></div>
+ `}
+function crud(t){const c=T[t],r=sel?get(t,sel):{};
+ return`<div class="bar"><input id="q" placeholder="Search ${c.n.toLowerCase()}" oninput="q=this.value;fill()"></div><div class="wrap" id="tbl"></div>
+ <form class="card" onsubmit="return saveC(event,'${t}')"><div class="grid">${c.f.map(([k,l,ty])=>`<div><label>${l}</label><input name="${k}" ${ty?'type="number" step="any" min="0"':""} value="${esc(r[k])}"></div>`).join("")}</div><div id="msg"></div>
+ <div class="btns"><button>${sel?"Update":"Add"}</button><button type="button" class="sec" onclick="sel=null;msg='';draw()">New</button>${sel?`<button type="button" class="dng" onclick="delC('${t}')">Delete</button>`:""}</div></form>`}
+function saveC(e,t){e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),c=T[t];
+ for(const k in f)f[k]=f[k].trim();
+ if(!f.name)return say("Name is required."),draw(),false;
+ if(t==="packages"){f.price=+f.price;f.duration=+f.duration;if(!(f.price>=0)||!(f.duration>0))return say("Price must be 0 or more and duration above 0."),draw(),false}
+ if(t==="clients"&&f.email&&!f.email.includes("@"))return say("Email looks invalid."),draw(),false;
+ let note="Saved.";if(sel)Object.assign(get(t,sel),f);else{const r={id:db.seq++,...f};db[t].push(r);if(t==="photographers"){let un=f.name.split(" ")[0].toLowerCase();if(db.users.some(u=>u.username===un))un+=r.id;db.users.push({id:db.seq++,username:un,password:"photo123",role:"photographer",ref:r.id});note=`Photographer added. Their login: ${un} / photo123`}}
+ save();sel=null;say(note,1);draw();return false}
+function delC(t){if(db.bookings.some(b=>b[T[t].k]==sel))return say("Used by existing bookings, so it can’t be deleted."),draw();
+ if(!confirm("Delete this record?"))return;db[t]=db[t].filter(x=>x.id!=sel);db.users=db.users.filter(u=>!((u.role==="photographer"&&t==="photographers"||u.role==="client"&&t==="clients")&&u.ref==sel));save();sel=null;say("Deleted.",1);draw()}
+function bk(){const r=sel?get("bookings",sel):{date:day(),time:"10:00",status:"Pending",paid:0},opt=(t,v)=>db[t].map(x=>`<option value="${x.id}" ${x.id==v?"selected":""}>${esc(x.name)}</option>`).join("");
+ return`<div class="bar"><input id="q" placeholder="Search bookings" oninput="q=this.value;fill()"><select id="flt" style="max-width:140px" onchange="flt=this.value;fill()"><option>All</option>${ST.map(s=>`<option>${s}</option>`).join("")}</select><button class="sec" onclick="exp()">CSV</button></div>
+ ${csv?`<div class="card"><label>Copy this CSV</label><textarea readonly onfocus="this.select()">${esc(csv)}</textarea></div>`:""}<div class="wrap" id="tbl"></div>
+ <form class="card" onsubmit="return saveB(event)"><div class="grid">
+ <div><label>Client</label><select name="client">${opt("clients",r.client)}</select></div><div><label>Package</label><select name="pkg">${opt("packages",r.pkg)}</select></div>
+ <div><label>Photographer</label><select name="ph">${opt("photographers",r.ph)}</select></div><div><label>Status</label><select name="status">${ST.map(s=>`<option ${s===r.status?"selected":""}>${s}</option>`).join("")}</select></div>
+ <div><label>Date</label><input type="date" name="date" value="${r.date}"></div><div><label>Start time</label><input type="time" name="time" value="${r.time}"></div>
+ <div><label>Location</label><input name="loc" value="${esc(r.loc)}"></div><div><label>Paid amount</label><input type="number" step="any" min="0" name="paid" value="${r.paid}"></div></div><div id="msg"></div>
+ <div class="btns"><button>${sel?"Update":"Add booking"}</button><button type="button" class="sec" onclick="sel=null;msg='';draw()">New</button>${sel?'<button type="button" class="dng" onclick="delB()">Delete</button>':""}</div></form>`}
+function saveB(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),fail=m=>(say(m),draw(),false);
+ if(!db.clients.length||!db.packages.length||!db.photographers.length)return fail("Add a client, package and photographer first.");
+ if(!f.date||!f.time)return fail("Date and time are required.");
+ const b={client:+f.client,pkg:+f.pkg,ph:+f.ph,date:f.date,time:f.time,loc:f.loc.trim(),status:f.status,paid:+f.paid||0},p=get("packages",b.pkg);
+ if(b.paid<0||b.paid>p.price)return fail(`Paid amount must be between 0 and ${money(p.price)}.`);
+ if(b.status!=="Cancelled"){const s=mins(b.time),en=s+p.duration*60;
+  for(const o of db.bookings){if(o.id===sel||o.ph!==b.ph||o.date!==b.date||o.status==="Cancelled")continue;
+   const s2=mins(o.time),e2=s2+get("packages",o.pkg).duration*60;if(s<e2&&s2<en)return fail("This photographer is already booked at that time.")}}
+ if(sel)Object.assign(get("bookings",sel),b);else db.bookings.push({id:db.seq++,...b});
+ save();sel=null;say("Booking saved.",1);draw();return false}
+function delB(){if(!confirm("Delete this booking?"))return;db.bookings=db.bookings.filter(b=>b.id!==sel);save();sel=null;say("Deleted.",1);draw()}
+const rowsB=()=>db.bookings.map(b=>({...b,cn:nm("clients",b.client),pn:nm("packages",b.pkg),hn:nm("photographers",b.ph),total:get("packages",b.pkg).price})).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+function exp(){csv=["ID,Client,Package,Photographer,Date,Time,Location,Status,Total,Paid,Balance",...rowsB().map(b=>[b.id,b.cn,b.pn,b.hn,b.date,b.time,b.loc,b.status,b.total,b.paid,b.total-b.paid].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(","))].join("\n");draw()}
+function pick(id){sel=id;msg="";draw()}
+function fill(){const el=$("#tbl");if(!el)return;const hit=a=>a.join(" ").toLowerCase().includes(q.toLowerCase());let head,rows;
+ if(view==="bookings"){head=["Client","Package","Photographer","Date","Time","Status","Total","Paid"];
+  rows=rowsB().filter(b=>(flt==="All"||b.status===flt)&&hit([b.cn,b.pn,b.hn,b.loc])).map(b=>[b.id,[b.cn,b.pn,b.hn,b.date,b.time,b.status,money(b.total),money(b.paid)]])}
+ else{const c=T[view];head=c.f.map(f=>f[1]);rows=db[view].filter(r=>hit(c.f.map(f=>r[f[0]]))).map(r=>[r.id,c.f.map(f=>r[f[0]])])}
+ el.innerHTML=`<table><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(([id,v])=>`<tr class="${id===sel?"on":""}" onclick="pick(${id})">${v.map(x=>`<td>${ST.includes(x)?`<span class="pill ${x}">${x}</span>`:esc(x)}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="${head.length}">Nothing found.</td></tr>`}</tbody></table>`}
+draw();
+</script></body></html>
